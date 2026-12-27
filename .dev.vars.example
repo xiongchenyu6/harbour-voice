@@ -1,0 +1,22 @@
+# Copy this file to .dev.vars for local development
+# DO NOT commit .dev.vars - it is in .gitignore
+
+# Twilio webhook authentication (required)
+# Get from Twilio Console -> Account -> Auth Token
+TWILIO_AUTH_TOKEN=your_twilio_auth_token_here
+
+# LLM provider configuration (required)
+# For OpenAI:
+LLM_API_KEY=sk-your-openai-key-here
+# For OpenRouter:
+# LLM_API_KEY=sk-or-v1-your-openrouter-key-here
+# LLM_BASE_URL=https://openrouter.ai/api/v1
+# LLM_MODEL=anthropic/claude-3.5-sonnet
+
+# PIN for sensitive operations (required, 4 digits)
+# User enters this on keypad to access verification codes and balances
+VOICE_PIN=1234
+
+# Optional: HTTP data adapter (leave empty to use built-in demo data)
+# VOICE_DATA_URL=https://your-api.example.com/voice/query
+# VOICE_DATA_TOKEN=your_bearer_token_here

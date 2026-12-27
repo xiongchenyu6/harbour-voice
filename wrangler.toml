@@ -1,0 +1,30 @@
+name = "harbour-voice"
+main = "src/index.ts"
+compatibility_date = "2024-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+# DO NOT commit secrets! Set via `wrangler secret put <NAME>`
+# Required secrets:
+#   TWILIO_AUTH_TOKEN - From Twilio Console Account Auth Token
+#   LLM_API_KEY - OpenAI or OpenRouter API key
+#   VOICE_PIN - 4-digit PIN for sensitive operations
+# Optional secrets (for HTTP data adapter):
+#   VOICE_DATA_TOKEN - Bearer token for VOICE_DATA_URL
+
+# Example vars (override in production via wrangler.toml or dashboard)
+[vars]
+LLM_MODEL = "gpt-4o-mini"
+LLM_BASE_URL = "https://api.openai.com/v1"
+VOICE_PUBLIC_HOST = "harbour-voice.example.workers.dev"
+# WARNING: "*" allows any caller - restrict to your phone number in production!
+VOICE_ALLOWED_CALLERS = "*"
+# Optional: HTTP data adapter URL (leave empty to use built-in demo data)
+# VOICE_DATA_URL = ""
+
+[[durable_objects.bindings]]
+name = "VOICE_SESSION"
+class_name = "VoiceSession"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["VoiceSession"]
